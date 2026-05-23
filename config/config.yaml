@@ -1,0 +1,29 @@
+database:
+  sqlite_path: "data/aurora_demo.db"
+  host: "localhost"
+  port: 5432
+  name: "aurora_test"
+
+anomaly_detection:
+  model_path: "data/autoencoder_model.pkl"
+  training_samples: 200
+  threshold_multiplier: 2.5
+  persistence_window: 3
+
+recovery:
+  cooldown_seconds: 30
+  max_retries: 3
+  actions:
+    - "no_action"
+    - "clear_cache"
+    - "restart_service"
+  log_path: "logs/recovery.log"
+
+evaluation:
+  results_path: "results/"
+  experiment_duration_seconds: 120
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+  file: "logs/aurora_db.log"
